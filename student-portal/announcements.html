@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Announcements - Student Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <div id="sidebar-container"></div>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 class="font-bold text-lg">Announcements</h1>
+                <div class="user-info">
+                    <button class="btn" id="theme-toggle">Theme</button>
+                    <div class="avatar" id="user-initials">AD</div>
+                </div>
+            </header>
+
+            <div class="card">
+                <div id="announcement-full-list">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            AuthService.checkAuth();
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (user) document.getElementById('user-initials').textContent = user.name.split(' ').map(n => n[0]).join('');
+
+            const list = document.getElementById('announcement-full-list');
+
+            MOCK_DATA.announcements.forEach(item => {
+                const el = document.createElement('div');
+                el.className = 'announcement-item';
+                el.innerHTML = `
+                    <div class="flex justify-between mb-2">
+                        <h3 class="font-bold text-lg">${item.title}</h3>
+                        ${item.priority === 'high' ? '<span class="announcement-badge">Important</span>' : ''}
+                    </div>
+                    <p class="text-muted text-sm mb-4">${item.date}</p>
+                    <p>${item.content || 'No details available.'}</p>
+                `;
+                list.appendChild(el);
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,153 @@
+/* components.css */
+
+/* Stats Widget */
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.bg-blue-100 {
+    background-color: #dbeafe;
+    color: #2563eb;
+}
+
+.bg-green-100 {
+    background-color: #dcfce7;
+    color: #16a34a;
+}
+
+.bg-purple-100 {
+    background-color: #f3e8ff;
+    color: #9333ea;
+}
+
+[data-theme="dark"] .bg-blue-100 {
+    background-color: rgba(37, 99, 235, 0.2);
+    color: #60a5fa;
+}
+
+[data-theme="dark"] .bg-green-100 {
+    background-color: rgba(22, 163, 74, 0.2);
+    color: #4ade80;
+}
+
+[data-theme="dark"] .bg-purple-100 {
+    background-color: rgba(147, 51, 234, 0.2);
+    color: #c084fc;
+}
+
+.stat-info h3 {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.stat-info p {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+/* Announcement List in Dashboard */
+.announcement-item {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.announcement-item:last-child {
+    border-bottom: none;
+}
+
+.announcement-badge {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 999px;
+    background-color: var(--primary-100);
+    color: var(--primary-700);
+    font-weight: 600;
+}
+
+/* Progress Bars */
+.progress-container {
+    width: 100%;
+    background-color: var(--slate-100);
+    border-radius: 9999px;
+    height: 0.75rem;
+    overflow: hidden;
+}
+
+[data-theme="dark"] .progress-container {
+    background-color: var(--slate-700);
+}
+
+.progress-bar {
+    height: 100%;
+    border-radius: 9999px;
+    transition: width 0.5s ease;
+}
+
+.progress-success {
+    background-color: var(--success);
+}
+
+.progress-warning {
+    background-color: var(--warning);
+}
+
+.progress-danger {
+    background-color: var(--danger);
+}
+
+.text-success {
+    color: var(--success);
+}
+
+.text-warning {
+    color: var(--warning);
+}
+
+.text-danger {
+    color: var(--danger);
+}
+
+/* Tables */
+.table-container {
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.table th,
+.table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.table th {
+    background-color: var(--slate-50);
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+[data-theme="dark"] .table th {
+    background-color: var(--slate-800);
+}
+
+.table tr:last-child td {
+    border-bottom: none;
+}

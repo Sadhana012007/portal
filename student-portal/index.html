@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Student Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary-500) 0%, var(--primary-700) 100%);
+        }
+        
+        .login-card {
+            background: rgba(255, 255, 255, 0.95);
+            width: 100%;
+            max-width: 400px;
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+            text-align: center;
+        }
+
+        [data-theme="dark"] .login-card {
+            background: rgba(30, 41, 59, 0.95);
+        }
+
+        .brand-logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-600);
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+        
+        .subtitle {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .error-message {
+            color: var(--danger);
+            font-size: 0.875rem;
+            margin-top: 1rem;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="brand-logo">EduPortal</div>
+        <p class="subtitle">Welcome back! Please login to your account.</p>
+        
+        <form id="login-form">
+            <div class="input-group">
+                <input type="email" id="email" class="input-field" placeholder="Email Address" value="student@demo.com" required>
+            </div>
+            
+            <div class="input-group">
+                <input type="password" id="password" class="input-field" placeholder="Password" value="password" required>
+            </div>
+            
+            <button type="submit" class="btn btn-primary w-full">Sign In</button>
+            <p class="error-message" id="error-msg">Invalid credentials</p>
+        </form>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script>
+        // Inline script for login page specific logic
+        const loginForm = document.getElementById('login-form');
+        const errorMsg = document.getElementById('error-msg');
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            if(AuthService.login(email, password)) {
+                window.location.href = 'dashboard.html';
+            } else {
+                errorMsg.style.display = 'block';
+            }
+        });
+
+        // Check if already logged in
+        if(localStorage.getItem('isAuthenticated')) {
+            window.location.href = 'dashboard.html';
+        }
+    </script>
+</body>
+</html>

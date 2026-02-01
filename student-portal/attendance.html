@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance - Student Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <div id="sidebar-container"></div>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 class="font-bold text-lg">Attendance Tracker</h1>
+                <div class="user-info">
+                    <button class="btn" id="theme-toggle">Theme</button>
+                    <div class="avatar" id="user-initials">AD</div>
+                </div>
+            </header>
+
+            <div class="card">
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Total Classes</th>
+                                <th>Attended</th>
+                                <th>Percentage</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendance-list">
+                            <!-- Injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            AuthService.checkAuth();
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (user) {
+                document.getElementById('user-initials').textContent = user.name.split(' ').map(n => n[0]).join('');
+            }
+
+            const attendanceList = document.getElementById('attendance-list');
+            MOCK_DATA.attendance.forEach(subject => {
+                const percentage = Math.round((subject.attended / subject.total) * 100);
+                let statusColor = 'progress-success';
+                let statusText = 'Good';
+
+                if (percentage < 75) {
+                    statusColor = 'progress-danger';
+                    statusText = 'Low';
+                } else if (percentage < 85) {
+                    statusColor = 'progress-warning';
+                    statusText = 'Warning';
+                }
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="font-medium">${subject.subject}</td>
+                    <td>${subject.total}</td>
+                    <td>${subject.attended}</td>
+                    <td style="width: 30%;">
+                        <div class="flex items-center gap-2">
+                            <span class="text-sm font-bold w-8">${percentage}%</span>
+                            <div class="progress-container">
+                                <div class="progress-bar ${statusColor}" style="width: ${percentage}%"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="text-sm font-medium ${statusColor.replace('progress-', 'text-')}">${statusText}</span>
+                    </td>
+                `;
+                attendanceList.appendChild(tr);
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grades - Student Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <div id="sidebar-container"></div>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 class="font-bold text-lg">Academic Grades</h1>
+                <div class="user-info">
+                    <button class="btn" id="theme-toggle">Theme</button>
+                    <div class="avatar" id="user-initials">AD</div>
+                </div>
+            </header>
+
+            <div class="card mb-8">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="font-bold text-lg">Grade Report - Semester 6</h2>
+                    <button class="btn btn-primary" onclick="window.print()">Print Report</button>
+                </div>
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Credits</th>
+                                <th>Grade</th>
+                                <th>Points</th>
+                            </tr>
+                        </thead>
+                        <tbody id="grades-list">
+                            <!-- Injected by JS -->
+                        </tbody>
+                        <tfoot>
+                            <tr class="font-bold" style="background-color: var(--slate-50);">
+                                <td colspan="3" style="text-align: right;">Semester GPA:</td>
+                                <td id="sem-gpa">0.0</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            AuthService.checkAuth();
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (user) {
+                document.getElementById('user-initials').textContent = user.name.split(' ').map(n => n[0]).join('');
+            }
+
+            const gradesList = document.getElementById('grades-list');
+            let totalPoints = 0;
+            let totalCredits = 0;
+
+            MOCK_DATA.grades.forEach(grade => {
+                totalPoints += (grade.points * grade.credit);
+                totalCredits += grade.credit;
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="font-medium">${grade.subject}</td>
+                    <td>${grade.credit}</td>
+                    <td><span class="announcement-badge">${grade.grade}</span></td>
+                    <td>${grade.points}</td>
+                `;
+                gradesList.appendChild(tr);
+            });
+
+            // Calculate GPA (Overriding the data.js value for consistency with table)
+            const gpa = (totalPoints / totalCredits).toFixed(2);
+            document.getElementById('sem-gpa').textContent = gpa;
+        });
+    </script>
+</body>
+
+</html>

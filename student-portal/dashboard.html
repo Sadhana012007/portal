@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Student Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Container (Injected by JS) -->
+        <div id="sidebar-container"></div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div>
+                    <h1 class="font-bold text-lg">Dashboard</h1>
+                    <p class="text-sm text-muted" id="current-date">Overview</p>
+                </div>
+                <div class="user-info">
+                    <button class="btn" id="theme-toggle">Theme</button>
+                    <div class="avatar" id="user-initials">AD</div>
+                    <span class="font-medium" id="user-name">Alex Doe</span>
+                </div>
+            </header>
+
+            <!-- Stats Grid -->
+            <section class="grid-cols-3 mb-8">
+                <div class="card stat-card">
+                    <div class="stat-icon bg-blue-100">📚</div>
+                    <div class="stat-info">
+                        <h3>Semester GPA</h3>
+                        <p id="gpa-display">3.8</p>
+                    </div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-icon bg-green-100">✅</div>
+                    <div class="stat-info">
+                        <h3>Attendance</h3>
+                        <p>85%</p>
+                    </div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-icon bg-purple-100">📅</div>
+                    <div class="stat-info">
+                        <h3>Next Class</h3>
+                        <p class="text-lg">Database Sys.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Content Grid -->
+            <section class="grid-cols-2">
+                <!-- Announcements -->
+                <div class="card">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="font-bold">Recent Announcements</h2>
+                        <a href="announcements.html" class="text-primary text-sm">View All</a>
+                    </div>
+                    <div id="announcement-list">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+
+                <!-- Timetable (Mini) -->
+                <div class="card">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="font-bold">Today's Schedule</h2>
+                        <a href="timetable.html" class="text-primary text-sm">View Full</a>
+                    </div>
+                    <div class="flex flex-col gap-4">
+                        <div class="flex items-center justify-between p-2 rounded hover:bg-slate-50">
+                            <div>
+                                <p class="font-medium">Database Systems</p>
+                                <p class="text-sm text-muted">10:00 AM - 11:30 AM</p>
+                            </div>
+                            <span class="text-sm font-bold text-primary">LH-101</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2 rounded hover:bg-slate-50">
+                            <div>
+                                <p class="font-medium">Web Development</p>
+                                <p class="text-sm text-muted">01:00 PM - 02:30 PM</p>
+                            </div>
+                            <span class="text-sm font-bold text-primary">LAB-2</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Dashboard specific logic
+        document.addEventListener('DOMContentLoaded', () => {
+            AuthService.checkAuth();
+
+            // Set Date
+            const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('current-date').textContent = new Date().toLocaleDateString('en-US', dateOptions);
+
+            // Populate User Info
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (user) {
+                document.getElementById('user-name').textContent = user.name;
+                document.getElementById('user-initials').textContent = user.name.split(' ').map(n => n[0]).join('');
+                document.getElementById('gpa-display').textContent = user.gpa;
+            }
+
+            // Populate Announcements
+            const announcementList = document.getElementById('announcement-list');
+            MOCK_DATA.announcements.slice(0, 3).forEach(item => {
+                const el = document.createElement('div');
+                el.className = 'announcement-item';
+                el.innerHTML = `
+                    <div class="flex justify-between mb-1">
+                        <span class="font-medium">${item.title}</span>
+                        ${item.priority === 'high' ? '<span class="announcement-badge">Important</span>' : ''}
+                    </div>
+                    <p class="text-sm text-muted">${item.date}</p>
+                `;
+                announcementList.appendChild(el);
+            });
+        });
+    </script>
+</body>
+
+</html>
